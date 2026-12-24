@@ -1,22 +1,19 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 type AppShellProps = {
   children: ReactNode;
 };
 
 const navigation = [
-  "Overview",
-  "Agents",
-  "Executions",
-  "Traces",
-  "Analytics",
-  "Costs",
-  "Insights",
-  "Recommendations",
-  "Alerts",
-  "Evaluations",
-  "Governance",
-  "Settings",
+  { label: "Overview", href: "/" },
+  { label: "Agents", href: "/agents" },
+  { label: "Executions", href: "/executions" },
+  { label: "Traces", href: "/traces" },
+  { label: "Analytics", href: "/analytics" },
+  { label: "Costs", href: "/costs" },
+  { label: "Insights", href: "/recommendations" },
+  { label: "Recommendations", href: "/recommendations" },
 ] as const;
 
 export function AppShell({ children }: AppShellProps) {
@@ -34,18 +31,14 @@ export function AppShell({ children }: AppShellProps) {
         </div>
         <nav aria-label="Primary navigation" className="px-3 pb-4">
           <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
-            {navigation.map((label) => (
-              <li key={label}>
-                <span
-                  aria-current={label === "Overview" ? "page" : undefined}
-                  className={
-                    label === "Overview"
-                      ? "flex min-h-11 items-center rounded-md bg-blue-50 px-3 text-sm font-semibold text-accent"
-                      : "flex min-h-11 items-center rounded-md px-3 text-sm text-ink-muted"
-                  }
+            {navigation.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className="flex min-h-11 items-center rounded-md px-3 text-sm text-ink-muted hover:bg-blue-50 hover:text-accent"
                 >
-                  {label}
-                </span>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>

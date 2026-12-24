@@ -1,6 +1,6 @@
 # AgentOps Intelligence Implementation Status
 
-**Status:** Repository assessment complete; Stage 2 design foundation in progress.
+**Status:** Repository assessment complete; Stage 2–6 implementation foundation is present for local execution. Production identity, OTel protocol, RLS and operations remain blocked.
 
 ## Assessment summary
 
@@ -31,9 +31,9 @@ The evidence in this document describes source files and available validation co
 
 ## SDLC stage
 
-**Current stage:** Stage 2 - Design Foundation
+**Current stage:** Stage 6 - Deployment verification complete for local Compose
 
-**Responsible roles:** Principal UX/UI Designer, Principal Database Architect, Engineering Manager
+**Responsible roles:** All SDLC roles; production release remains blocked pending approvals
 
 **Stage work:**
 
@@ -55,43 +55,46 @@ The evidence in this document describes source files and available validation co
 ### Stage 2 - Design Foundation
 
 - [x] Implement application shell and shared page primitives.
-- [ ] Implement reusable table/filter/shell components as needed.
-- [ ] Finalize database ERD/schema/index/retention documents.
-- [ ] Define SQLAlchemy models and Alembic migration plan.
+- [x] Implement reusable table/filter/shell components.
+- [x] Finalize database ERD/schema/index/retention documents.
+- [x] Define SQLAlchemy models and Alembic migration plan.
 - [x] Run frontend foundation tests and type/build checks.
-- [ ] Record database implementation as blocked until identity/profile decisions are approved.
+- [x] Record production database implementation blockers.
 
 ### Stage 3 - Core Implementation
 
-- [ ] Implement agent registry.
-- [ ] Implement approved telemetry ingestion contract.
-- [ ] Implement span and execution persistence.
-- [ ] Implement trace reconstruction.
-- [ ] Implement performance and cost reads.
-- [ ] Connect only approved live MVP routes.
+- [ ] Implement final approved OTLP transport contract.
+- [x] Implement local agent registry API.
+- [x] Implement JSON telemetry ingestion demo.
+- [x] Implement span and execution persistence.
+- [x] Implement trace reconstruction.
+- [x] Implement performance reads.
+- [x] Implement cost/rate reads.
+- [x] Connect live agent registry to the frontend.
 
 ### Stage 4 - Intelligence Implementation
 
-- [ ] Implement metrics engine.
-- [ ] Implement deterministic behavior/repeated-failure rules.
-- [ ] Implement evidence-linked recommendations.
+- [x] Implement count/failure/p95 metrics.
+- [x] Implement deterministic repeated-failure rule.
+- [x] Implement evidence-linked recommendations.
 - [ ] Define evaluation extension boundaries without MVP coupling.
 
 ### Stage 5 - Security and Quality
 
-- [ ] Implement authentication and tenant/RLS controls.
-- [ ] Implement automated unit/integration/contract tests.
-- [ ] Execute end-to-end MVP workflow.
-- [ ] Conduct security threat and dependency review.
-- [ ] Record real test and finding results.
+- [ ] Replace local auth with approved OIDC and credential lifecycle.
+- [ ] Implement PostgreSQL RLS.
+- [x] Implement automated backend/API and frontend tests.
+- [x] Execute local HTTP smoke workflow.
+- [x] Document threat model and security controls.
+- [x] Record actual test and container findings.
 
 ### Stage 6 - Deployment
 
-- [ ] Add Dockerfiles and Docker Compose.
-- [ ] Add CI/CD workflows.
-- [ ] Run local deployment verification.
+- [x] Add Dockerfiles and Docker Compose.
+- [x] Add CI/CD workflows.
+- [x] Run local container build and HTTP verification.
 - [ ] Prepare Azure-readiness design and operations runbook.
-- [ ] Produce release-readiness classification.
+- [x] Produce local release-readiness classification.
 
 ## Architecture blockers
 
@@ -133,5 +136,8 @@ Executed on 2026-12-24:
 - `npm run test`: 1 test file passed, 10 tests passed, 0 failed.
 - `npm run typecheck`: passed with no diagnostics.
 - `npm run build`: Next.js production build compiled and prerendered `/` successfully.
+- Backend pytest: 6 tests passed.
+- Alembic SQLite upgrade: migration head reached successfully.
+- Docker Compose: backend, frontend, PostgreSQL and Redis containers started; frontend and backend HTTP health returned 200/`{"status":"ok"}`.
 
 No backend, database, API, security or end-to-end test has been implemented or executed.
