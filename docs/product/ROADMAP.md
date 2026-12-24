@@ -1,6 +1,6 @@
 # Product Roadmap
 
-**Status:** Proposed; product-owner approval required. Phases describe scope boundaries, not committed dates, releases, staffing, or completed work. See the [PRD](./PRD.md) for definitions and acceptance criteria.
+**Status:** Approved by the product manager, as reported by the user on 2026-12-23; the approval date and approver's name were not supplied. Whether separate product-owner sign-off is required and obtained remains to be confirmed. Phases describe scope boundaries, not committed dates, releases, staffing, or completed work. See the [PRD](./PRD.md) for definitions and acceptance criteria.
 
 ## MVP: establish trustworthy investigation
 
@@ -8,9 +8,9 @@
 - Browse completed executions, correlated traces, failures, observed model/tool steps, count, failure rate, and p95 duration.
 - Display USD token-based estimates with completeness and a configured rate basis.
 - Offer the deterministic repeated-failure finding with linked evidence and human review.
-- Provide the proposed tenant isolation, role restrictions, minimum data-capture rules, and recommendation review audit.
+- Provide tenant isolation, role restrictions, minimum data-capture rules, and recommendation review audit.
 
-MVP exit proposal: product owner accepts all Must criteria AC-01 through AC-14, required security and operational decisions are resolved, and actual test and release evidence is recorded. These conditions are proposed, not a claim that approval or tests exist. No alert delivery, evaluation framework, autonomous remediation, or unqualified native integration is included.
+MVP exit conditions: product owner accepts delivery against all Must criteria AC-01 through AC-14, required security and operational decisions are resolved, and actual test and release evidence is recorded. Product-manager approval of the documents is not delivery acceptance or evidence that tests passed. No alert delivery, evaluation framework, autonomous remediation, or unqualified native integration is included.
 
 ## V1: expand operational workflows
 
@@ -31,4 +31,4 @@ V1 exit criteria, support targets, and scope remain to be defined; V1 does not i
 
 ## Dependencies and sequencing
 
-Agree on MVP profile, data access, identity, cost semantics, acceptance criteria, and operational targets before committing implementation or production release. MVP evidence informs V1 prioritization; no specific V1 or future item is committed. A change to an approved baseline must follow the project change/approval process and update [traceability](../../REQUIREMENTS_TRACEABILITY.md).
+Resolve the remaining MVP profile details, data access, identity, cost semantics, operational targets, and applicable sign-offs before committing implementation or production release. MVP evidence informs V1 prioritization; no specific V1 or future item is committed. A change to an approved baseline must follow the project change/approval process and update [traceability](../../REQUIREMENTS_TRACEABILITY.md).

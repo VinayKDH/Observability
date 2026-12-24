@@ -1,8 +1,8 @@
 # AgentOps Intelligence: Product Requirements Document
 
-**Status:** Proposed, not approved. **Owner:** Product owner to be assigned. **Date:** 2026-12-23.
+**Status:** Approved by the product manager, as reported by the user on 2026-12-23. **Product owner:** To be assigned. **Approval date and product manager's name:** Not supplied.
 
-This document refines the [project context](../../PROJECT_CONTEXT.md) and [initial decisions](../../DECISIONS.md). Its scope, thresholds, personas, and operational assumptions require product-owner approval; security and architecture owners must also review their respective constraints. No capability, test, or release described here is implemented or verified. The [traceability matrix](../../REQUIREMENTS_TRACEABILITY.md) maps the original requirements to the acceptance criteria below.
+This document refines the [project context](../../PROJECT_CONTEXT.md) and [initial decisions](../../DECISIONS.md). Product-manager approval is recorded; whether separate product-owner sign-off is required and obtained remains to be confirmed. Security and architecture owners must review their respective constraints. No capability, test, or release described here is implemented or verified. The [traceability matrix](../../REQUIREMENTS_TRACEABILITY.md) maps the original requirements to the acceptance criteria below.
 
 ## 1. Vision and value proposition
 
@@ -42,9 +42,9 @@ Detailed hypotheses are in [PERSONAS.md](./PERSONAS.md). Initial customer discov
 
 ## 2. Scope and priorities
 
-MoSCoW is a proposed MVP prioritization: **Must** is a release prerequisite, **Should** is valuable but not required for MVP, **Could** is exploratory, and **Won't** means not in MVP, not permanently excluded. See [ROADMAP.md](./ROADMAP.md) for phase boundaries.
+MoSCoW defines the product-manager-approved prioritization: **Must** is a release prerequisite, **Should** is valuable but not required for MVP, **Could** is exploratory, and **Won't** means not in MVP, not permanently excluded. See [ROADMAP.md](./ROADMAP.md) for phase boundaries.
 
-| Capability | MVP priority | Proposed boundary | Original requirement |
+| Capability | MVP priority | Boundary | Original requirement |
 | --- | --- | --- | --- |
 | Agent registry and integration | Must | Register named agent and owner; ingest the defined OpenTelemetry profile, including custom Python agents | REQ-001, REQ-011 |
 | Execution monitoring | Must | Find and filter completed executions; show status and timing | REQ-002 |
@@ -60,9 +60,9 @@ MoSCoW is a proposed MVP prioritization: **Must** is a release prerequisite, **S
 | Autonomous remediation or agent changes | Won't | Human actions only; not in MVP | REQ-007 |
 | Universal compatibility, compliance certification, and advanced behavioral inference | Won't | Not claimed or committed for MVP | REQ-006, REQ-010, REQ-011 |
 
-The proposed MVP does not remove any original target capability or integration; it proposes sequencing only. The project brief's OpenTelemetry and custom Python priority remains unchanged. Alerts and evaluations are explicitly outside this proposed MVP, pending approval.
+The MVP does not remove any original target capability or integration; it defines sequencing only. The project brief's OpenTelemetry and custom Python priority remains unchanged. Alerts and evaluations are outside the MVP; their V1 details remain candidates.
 
-## 3. Proposed MVP product contract
+## 3. MVP product contract
 
 ### 3.1 Operational model and definitions
 
@@ -75,7 +75,7 @@ The proposed MVP does not remove any original target capability or integration; 
 
 ### 3.2 Telemetry and cost profile
 
-The MVP supports **the following proposed profile**, not every OpenTelemetry producer or semantic-convention version. Engineering must publish the exact OTLP transport, supported SDK/semantic-convention versions, authentication, required field names, limits, and error responses before implementation; compatibility is conditional on that published contract. The profile requires tenant and registered agent association, trace and span IDs, parent span ID for children, span name, start/end timestamps, and root status. Child spans may include an explicit step type (`model` or `tool`), an error category, and usage. Missing optional fields remain unknown. Unknown agent IDs or invalid required fields are rejected and reported to the sender, not silently attributed.
+The MVP supports **the following profile**, not every OpenTelemetry producer or semantic-convention version. Engineering must publish the exact OTLP transport, supported SDK/semantic-convention versions, authentication, required field names, limits, and error responses before implementation; compatibility is conditional on that published contract. The profile requires tenant and registered agent association, trace and span IDs, parent span ID for children, span name, start/end timestamps, and root status. Child spans may include an explicit step type (`model` or `tool`), an error category, and usage. Missing optional fields remain unknown. Unknown agent IDs or invalid required fields are rejected and reported to the sender, not silently attributed.
 
 Custom Python agents must be able to emit this same profile through a documented instrumentation example; no framework-specific SDK is promised. Repeated delivery of the same tenant/trace/span identity must not double-count. Conflicting updates, out-of-order spans, rejected records, and partial traces require explicit handling in the ingestion contract; do not overwrite evidence silently.
 
@@ -83,7 +83,7 @@ For an MVP cost estimate, each model step must provide model identifier, nonnega
 
 ### 3.3 Access, privacy, and recommendation behavior
 
-Proposed roles are **Admin** (manage agents and rates; view evidence; review recommendations), **Operator** (view evidence; review recommendations), and **Viewer** (read-only). All operations, including ingestion, require authenticated tenant-scoped identity; ingestion credentials must be scoped to a tenant. Reject unauthorized reads and writes. Do not ingest or display raw prompts, responses, tool arguments, or secrets in the MVP profile; reject records containing fields designated for these values according to the published contract. Free-form attributes and events are not accepted in the MVP profile. Show only explicitly allowlisted metadata; names, categories, and IDs remain customer-provided and must not contain sensitive content. Field allowlisting alone cannot guarantee that allowed values contain no secrets; security and privacy owners must define controls for this residual risk before production. Retention period, deletion procedures, identity implementation, and any production compliance claims require separate approval.
+Roles are **Admin** (manage agents and rates; view evidence; review recommendations), **Operator** (view evidence; review recommendations), and **Viewer** (read-only). All operations, including ingestion, require authenticated tenant-scoped identity; ingestion credentials must be scoped to a tenant. Reject unauthorized reads and writes. Do not ingest or display raw prompts, responses, tool arguments, or secrets in the MVP profile; reject records containing fields designated for these values according to the published contract. Free-form attributes and events are not accepted in the MVP profile. Show only explicitly allowlisted metadata; names, categories, and IDs remain customer-provided and must not contain sensitive content. Field allowlisting alone cannot guarantee that allowed values contain no secrets; security and privacy owners must define controls for this residual risk before production. Retention period, deletion procedures, identity implementation, and any production compliance claims require separate approval.
 
 The MVP recommendation is a deterministic **repeated failure** finding: for an agent, group failed completed root executions by a nonempty error category supplied on the root span over the preceding rolling 24 hours, evaluated when the recommendations view is requested. Create or update one finding per agent/category when at least three distinct executions qualify. Show the exact category, window, count, links to all qualifying executions, and the action text “Inspect the linked failures and validate their shared cause.” No cause or savings is asserted. If fewer than three qualify at evaluation, the finding is inactive and no longer appears in the active list. A finding's stable identity is tenant + agent + category. An authorized reviewer can mark an active finding reviewed; record reviewer and timestamp. Review remains visible when the evidence count changes, but a finding evaluated as inactive and later evaluated as qualifying again is a new occurrence and is unreviewed. Threshold transitions between evaluations are not detected. Viewers cannot review. Recommendations never change agents or trigger remediation.
 
@@ -99,7 +99,7 @@ The MVP recommendation is a deterministic **repeated failure** finding: for an a
 
 ## 5. MVP acceptance criteria
 
-These are proposed, independently testable conditions, not test results. Unless otherwise stated, use a selected tenant and interval; acceptance tests must include both an OpenTelemetry-compatible producer and the documented custom Python example emitting the supported profile. All timestamps, fixtures, and expected results are specified by the eventual test suite.
+These product-manager-approved conditions are not test results or evidence of delivery acceptance. Unless otherwise stated, use a selected tenant and interval; acceptance tests must include both an OpenTelemetry-compatible producer and the documented custom Python example emitting the supported profile. All timestamps, fixtures, and expected results are specified by the eventual test suite.
 
 | ID | Acceptance criterion |
 | --- | --- |
@@ -133,6 +133,6 @@ These are proposed, independently testable conditions, not test results. Unless 
 
 ### Approval and open decisions
 
-Product owner approval is required for the proposed MVP/V1 boundaries, Must/Should priorities, numeric rule and metric targets, cost model, roles, data minimization, and each acceptance criterion. Assign approvers and resolve open questions before treating this proposal as an implementation baseline. Security/privacy approval is needed for production data handling; architecture and operations must specify telemetry transport, rejection and conflict behavior, storage, identity, retention, deployment, scale, availability, latency, and support requirements. The proposed MVP is not production-ready until these decisions are made; none is silently assumed approved here.
+The user reported product-manager approval of this PRD and the roadmap on 2026-12-23; the approver's name and actual approval date were not supplied. The previous draft called for product-owner approval of the MVP/V1 boundaries, priorities, rule and metric targets, cost model, roles, data minimization, and acceptance criteria. Confirm whether the product manager is the product owner or whether separate product-owner sign-off is required and obtained. Product-manager approval does not constitute delivery acceptance or resolve independently outstanding security/privacy, architecture, and operations decisions. Security/privacy approval is needed for production data handling; architecture and operations must specify telemetry transport, rejection and conflict behavior, storage, identity, retention, deployment, scale, availability, latency, and support requirements. The MVP is not production-ready until these decisions are made.
 
 No contradictions with the current project brief have been identified: timing for alerts, evaluations, and non-priority integrations was previously undecided. Any later conflict must be recorded and resolved through the applicable change process before changing approved requirements.
